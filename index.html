@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamaljit Kaur, PhD — Instructional Design Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14213D;
+    --navy-deep:#0C1730;
+    --ink:#1B2A44;
+    --paper:#F3F4F0;
+    --white:#FFFFFF;
+    --blue:#2F5C8A;
+    --teal:#2E7D82;
+    --brass:#C99A3E;
+    --brass-light:#E7C878;
+    --line:rgba(20,33,61,.14);
+    --line-soft:rgba(20,33,61,.08);
+    --muted:#5B6472;
+    --serif:'Fraunces', serif;
+    --sans:'Inter', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+    --maxw:1120px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; }
+  h1,h2,h3,h4{ font-family:var(--serif); margin:0; font-weight:600; }
+  p{ margin:0 0 1em; }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 32px; }
+  section{ position:relative; }
+
+  ::selection{ background:var(--brass-light); color:var(--navy-deep); }
+
+  /* ---------- Eyebrow / module labels ---------- */
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--brass);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .eyebrow::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:linear-gradient(to right, var(--line), transparent);
+  }
+  .eyebrow.on-dark{ color:var(--brass-light); }
+  .eyebrow.on-dark::after{ background:linear-gradient(to right, rgba(255,255,255,.25), transparent); }
+
+  .module-heading{ font-size:clamp(28px,3.6vw,40px); margin-bottom:20px; color:var(--navy-deep); letter-spacing:-.01em; }
+  .module-heading.on-dark{ color:var(--white); }
+
+  /* ---------- Header / Nav ---------- */
+  .site-header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(20,33,61,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:0 32px;
+    display:flex; align-items:center; justify-content:space-between;
+    height:66px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:12px;
+    font-family:var(--serif); color:var(--white); font-size:17px; font-weight:600;
+    text-decoration:none; letter-spacing:.01em;
+  }
+  .brand-mark{
+    width:34px; height:34px; border-radius:50%;
+    border:1.5px solid var(--brass-light);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:12px; color:var(--brass-light);
+  }
+  .nav-links{ display:flex; gap:28px; list-style:none; margin:0; padding:0; }
+  .nav-links a{
+    font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    color:rgba(255,255,255,.62); text-decoration:none; padding:6px 0; position:relative;
+    transition:color .2s ease;
+  }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; right:0; bottom:-2px; height:1.5px;
+    background:var(--brass-light); transform:scaleX(0); transform-origin:left;
+    transition:transform .25s ease;
+  }
+  .nav-links a:hover{ color:var(--white); }
+  .nav-links a.active{ color:var(--white); }
+  .nav-links a.active::after{ transform:scaleX(1); }
+  .nav-toggle{ display:none; background:none; border:none; color:var(--white); font-size:22px; cursor:pointer; }
+
+  @media (max-width:860px){
+    .nav-links{
+      position:fixed; top:66px; left:0; right:0; background:var(--navy-deep);
+      flex-direction:column; padding:18px 32px 26px; gap:16px;
+      transform:translateY(-8px); opacity:0; pointer-events:none;
+      transition:all .22s ease; border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav-links.open{ transform:translateY(0); opacity:1; pointer-events:auto; }
+    .nav-toggle{ display:block; }
+  }
+
+  /* ---------- Blueprint grid background ---------- */
+  .blueprint{
+    background-color:var(--navy);
+    background-image:
+      linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.09) 1px, transparent 1px);
+    background-size:14px 14px, 14px 14px, 70px 70px, 70px 70px;
+    background-position:-1px -1px;
+    color:var(--white);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{ padding:76px 0 96px; }
+  .hero-inner{
+    display:grid; grid-template-columns:1.35fr .9fr; gap:56px; align-items:center;
+  }
+  .hero h1{ font-size:clamp(38px,5.6vw,60px); line-height:1.05; color:var(--white); margin-bottom:14px; }
+  .hero .role{
+    font-size:clamp(15px,1.7vw,18px); color:var(--brass-light); font-weight:500; margin-bottom:22px;
+    letter-spacing:.01em;
+  }
+  .hero .tagline{ color:rgba(255,255,255,.78); font-size:16.5px; max-width:52ch; margin-bottom:30px; font-style:italic; }
+  .pill-row{ display:flex; flex-wrap:wrap; gap:9px; margin-bottom:38px; }
+  .pill{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.03em; color:var(--white);
+    border:1px solid rgba(255,255,255,.28); padding:7px 14px; border-radius:100px;
+    background:rgba(255,255,255,.04);
+  }
+  .stats-row{ display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.14); border-radius:10px; overflow:hidden; }
+  .stat{ background:rgba(255,255,255,.03); padding:18px 10px; text-align:center; }
+  .stat .num{ font-family:var(--serif); font-size:26px; color:var(--brass-light); font-weight:600; }
+  .stat .lbl{ font-size:10.5px; color:rgba(255,255,255,.68); margin-top:4px; line-height:1.35; }
+
+  .portrait-frame{
+    position:relative; width:100%; aspect-ratio:1/1.08; max-width:320px; justify-self:end;
+    border:1px solid rgba(255,255,255,.3); border-radius:6px; padding:14px;
+  }
+  .portrait-frame::before, .portrait-frame::after{
+    content:""; position:absolute; width:16px; height:16px; border:1.5px solid var(--brass-light);
+  }
+  .portrait-frame::before{ top:-1px; left:-1px; border-right:none; border-bottom:none; }
+  .portrait-frame::after{ bottom:-1px; right:-1px; border-left:none; border-top:none; }
+  .portrait-inner{
+    width:100%; height:100%; border-radius:4px; overflow:hidden;
+    background:linear-gradient(155deg,#22355c,#101d38);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .portrait-inner img{ width:100%; height:100%; object-fit:cover; }
+  .monogram{ font-family:var(--serif); font-size:64px; color:rgba(231,200,120,.55); font-weight:500; }
+  .portrait-cap{ font-family:var(--mono); font-size:10.5px; color:rgba(255,255,255,.4); text-align:center; margin-top:10px; letter-spacing:.04em; }
+
+  @media (max-width:860px){
+    .hero-inner{ grid-template-columns:1fr; }
+    .portrait-frame{ max-width:200px; justify-self:start; order:-1; margin-bottom:8px; }
+    .stats-row{ grid-template-columns:repeat(2,1fr); }
+  }
+
+  /* ---------- Generic sections ---------- */
+  .section{ padding:88px 0; }
+  .section.alt{ background:var(--paper); }
+  .section-lede{ color:var(--muted); font-size:16px; max-width:70ch; margin-bottom:44px; }
+
+  /* ---------- Flow / stepper ---------- */
+  .flow{ display:flex; flex-wrap:wrap; align-items:center; gap:0; margin:8px 0 26px; }
+  .flow-step{
+    font-family:var(--mono); font-size:13px; font-weight:500; color:var(--navy-deep);
+    background:var(--white); border:1px solid var(--line); padding:9px 16px; border-radius:7px;
+    white-space:nowrap;
+  }
+  .flow-step.dark{ background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.24); color:var(--white); }
+  .flow-arrow{ color:var(--brass); font-size:15px; padding:0 10px; opacity:.85; }
+  @media (max-width:640px){
+    .flow{ flex-direction:column; align-items:flex-start; }
+    .flow-arrow{ transform:rotate(90deg); padding:2px 0 2px 16px; }
+  }
+
+  /* ---------- Vertical timeline ---------- */
+  .vtimeline{ position:relative; padding-left:34px; }
+  .vtimeline::before{ content:""; position:absolute; left:6px; top:6px; bottom:6px; width:1px; background:var(--line); }
+  .vitem{ position:relative; padding-bottom:34px; }
+  .vitem:last-child{ padding-bottom:0; }
+  .vitem::before{
+    content:""; position:absolute; left:-34px; top:4px; width:11px; height:11px; border-radius:50%;
+    background:var(--white); border:2px solid var(--brass);
+  }
+  .vitem .when{ font-family:var(--mono); font-size:12px; color:var(--brass); letter-spacing:.04em; margin-bottom:4px; }
+  .vitem h4{ font-size:19px; color:var(--navy-deep); margin-bottom:2px; }
+  .vitem .org{ color:var(--muted); font-style:italic; font-size:15px; }
+
+  /* ---------- Expertise grid ---------- */
+  .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  @media (max-width:760px){ .grid-2, .grid-3{ grid-template-columns:1fr; } }
+
+  .card{
+    background:var(--white); border:1px solid var(--line); border-radius:10px; padding:26px 26px 24px;
+  }
+  .card .icon{ width:30px; height:30px; color:var(--teal); margin-bottom:14px; }
+  .card h3{ font-size:19px; color:var(--navy-deep); margin-bottom:9px; }
+  .card .tags{ color:var(--muted); font-size:14.5px; line-height:1.7; }
+
+  /* ---------- Featured work ---------- */
+  .work-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+  .work-card{
+    background:var(--white); border:1px solid var(--line); border-radius:10px; padding:28px;
+    display:flex; flex-direction:column;
+  }
+  .work-card.flagship{ grid-column:1 / -1; background:linear-gradient(135deg,#f8f5ec,var(--white)); border-color:var(--brass-light); }
+  .work-num{ font-family:var(--mono); color:var(--brass); font-size:13px; letter-spacing:.05em; margin-bottom:10px; }
+  .work-card h3{ font-size:20px; color:var(--navy-deep); margin-bottom:6px; }
+  .work-tags{ font-size:13.5px; color:var(--teal); font-style:italic; margin-bottom:16px; }
+  .work-card ul{ margin:4px 0 0; padding-left:18px; color:var(--muted); font-size:14.5px; line-height:1.7; }
+  .work-card p.desc{ color:var(--muted); font-size:14.5px; margin:0; }
+  @media (max-width:760px){ .work-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Callout / quote ---------- */
+  .callout{
+    border-left:3px solid var(--brass); background:var(--paper); padding:20px 24px; border-radius:0 8px 8px 0;
+    font-family:var(--serif); font-size:19px; color:var(--navy-deep); font-style:italic; margin:8px 0 30px;
+  }
+  .recognition{
+    border:1px solid var(--brass-light); background:linear-gradient(135deg,#fbf6e9,#fff); border-radius:10px;
+    padding:22px 26px; display:flex; gap:16px; align-items:flex-start; margin-top:28px;
+  }
+  .recognition svg{ width:28px; height:28px; color:var(--brass); flex:none; margin-top:2px; }
+  .recognition .label{ font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; color:var(--brass); margin-bottom:5px; }
+  .recognition h4{ font-size:17px; color:var(--navy-deep); margin-bottom:4px; }
+  .recognition p{ color:var(--muted); font-size:14.5px; margin:0; }
+
+  /* ---------- Pills / tag cloud ---------- */
+  .tagcloud{ display:flex; flex-wrap:wrap; gap:9px; margin-bottom:8px; }
+  .tag{
+    font-size:13.5px; color:var(--navy-deep); background:var(--paper); border:1px solid var(--line);
+    padding:7px 14px; border-radius:100px;
+  }
+
+  /* ---------- Research list ---------- */
+  .research-item{ padding:18px 0; border-bottom:1px solid var(--line-soft); }
+  .research-item:first-child{ padding-top:0; }
+  .research-item .rnum{ font-family:var(--mono); color:var(--brass); font-size:13px; margin-right:6px; }
+  .research-item h4{ display:inline; font-size:16.5px; color:var(--navy-deep); font-weight:600; }
+  .research-item .meta{ font-family:var(--mono); font-size:12px; color:var(--teal); margin:6px 0 6px; letter-spacing:.02em; }
+  .research-item p{ color:var(--muted); font-size:14.5px; margin:0; }
+
+  /* ---------- Books ---------- */
+  .books-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+  @media (max-width:760px){ .books-grid{ grid-template-columns:1fr; } }
+  .book-card{ display:flex; gap:18px; background:var(--white); border:1px solid var(--line); border-radius:10px; padding:22px; }
+  .book-cover{
+    flex:none; width:70px; height:96px; border-radius:3px;
+    background:linear-gradient(160deg,var(--blue),var(--navy-deep));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 14px rgba(20,33,61,.18);
+  }
+  .book-cover span{ font-family:var(--serif); color:var(--brass-light); font-size:24px; }
+  .book-card h4{ font-size:17px; color:var(--navy-deep); margin-bottom:3px; }
+  .book-card .byline{ font-family:var(--mono); font-size:11.5px; color:var(--teal); margin-bottom:8px; }
+  .book-card p{ font-size:14px; color:var(--muted); margin:0; }
+
+  /* ---------- Two column layout helper ---------- */
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+  @media (max-width:820px){ .two-col{ grid-template-columns:1fr; gap:30px; } }
+
+  /* ---------- Bridge (reprise dark section) ---------- */
+  .bridge{ padding:96px 0; text-align:center; }
+  .bridge .module-heading{ margin-bottom:26px; }
+  .bridge .flow{ justify-content:center; margin-bottom:30px; }
+  .bridge p.close{ max-width:62ch; margin:0 auto; color:rgba(255,255,255,.82); font-size:16.5px; }
+  .bridge p.close strong{ color:var(--brass-light); font-weight:600; }
+
+  /* ---------- Education ---------- */
+  .edu-card{ background:var(--white); border:1px solid var(--line); border-radius:10px; padding:24px; }
+  .edu-card .deg{ font-family:var(--serif); font-size:20px; color:var(--navy-deep); margin-bottom:6px; }
+  .edu-card .field{ font-size:14.5px; color:var(--muted); }
+  .cert-list{ list-style:none; margin:0; padding:0; }
+  .cert-list li{ padding:10px 0; border-bottom:1px solid var(--line-soft); font-size:15px; color:var(--ink); }
+  .cert-list li:last-child{ border-bottom:none; }
+
+  /* ---------- Contact ---------- */
+  .contact-row{ display:flex; flex-wrap:wrap; gap:16px; margin-top:8px; }
+  .contact-btn{
+    display:flex; align-items:center; gap:10px; padding:14px 22px; border-radius:8px;
+    background:var(--navy-deep); color:var(--white); text-decoration:none; font-size:14.5px; font-weight:500;
+    border:1px solid var(--navy-deep); transition:background .2s ease, transform .2s ease;
+  }
+  .contact-btn:hover{ background:var(--blue); transform:translateY(-1px); }
+  .contact-btn.ghost{ background:transparent; color:var(--navy-deep); border-color:var(--line); }
+  .contact-btn.ghost:hover{ background:var(--paper); }
+  .contact-btn svg{ width:17px; height:17px; }
+
+  /* ---------- Footer ---------- */
+  .site-footer{ padding:40px 0; text-align:center; }
+  .site-footer p{ font-family:var(--mono); font-size:12px; color:rgba(255,255,255,.45); margin:0; letter-spacing:.03em; }
+
+  /* ---------- Progress rail (desktop signature element) ---------- */
+  .rail{
+    position:fixed; left:26px; top:50%; transform:translateY(-50%); z-index:60;
+    display:flex; flex-direction:column; align-items:center; gap:0;
+  }
+  .rail-item{ position:relative; display:flex; align-items:center; padding:9px 0; cursor:pointer; }
+  .rail-dot{ width:7px; height:7px; border-radius:50%; background:var(--line); transition:background .25s, transform .25s; flex:none; }
+  .rail-item.active .rail-dot{ background:var(--brass); transform:scale(1.5); }
+  .rail-label{
+    position:absolute; left:16px; font-family:var(--mono); font-size:10.5px; letter-spacing:.05em;
+    color:var(--navy-deep); white-space:nowrap; opacity:0; transform:translateX(-4px);
+    transition:opacity .18s, transform .18s; pointer-events:none; background:var(--white); padding:2px 6px; border-radius:4px;
+  }
+  .rail-item:hover .rail-label, .rail-item.active .rail-label{ opacity:1; transform:translateX(0); }
+  .rail::before{
+    content:""; position:absolute; left:3.5px; top:9px; bottom:9px; width:1px; background:var(--line); z-index:-1;
+  }
+  @media (max-width:1180px){ .rail{ display:none; } }
+
+  @media (prefers-reduced-motion:reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; animation:none !important; }
+  }
+
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ============ PROGRESS RAIL ============ -->
+<nav class="rail" aria-label="Section progress">
+  <div class="rail-item" data-target="hero"><span class="rail-dot"></span><span class="rail-label">Cover</span></div>
+  <div class="rail-item" data-target="about"><span class="rail-dot"></span><span class="rail-label">01 · About</span></div>
+  <div class="rail-item" data-target="expertise"><span class="rail-dot"></span><span class="rail-label">02 · Expertise</span></div>
+  <div class="rail-item" data-target="work"><span class="rail-dot"></span><span class="rail-label">03 · Work</span></div>
+  <div class="rail-item" data-target="curriculum"><span class="rail-dot"></span><span class="rail-label">04 · Curriculum</span></div>
+  <div class="rail-item" data-target="accessibility"><span class="rail-dot"></span><span class="rail-label">05 · Accessibility</span></div>
+  <div class="rail-item" data-target="research"><span class="rail-dot"></span><span class="rail-label">06 · Research</span></div>
+  <div class="rail-item" data-target="bridge"><span class="rail-dot"></span><span class="rail-label">07 · Synthesis</span></div>
+  <div class="rail-item" data-target="experience"><span class="rail-dot"></span><span class="rail-label">08 · Experience</span></div>
+  <div class="rail-item" data-target="education"><span class="rail-dot"></span><span class="rail-label">09 · Education</span></div>
+  <div class="rail-item" data-target="contact"><span class="rail-dot"></span><span class="rail-label">10 · Contact</span></div>
+</nav>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="#hero" class="brand"><span class="brand-mark">KK</span> Kamaljit Kaur, PhD</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero blueprint" id="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow on-dark">Instructional Design Portfolio</div>
+      <h1>Kamaljit Kaur, <span style="color:var(--brass-light)">PhD</span></h1>
+      <div class="role">Instructional Design Leader · Curriculum Specialist · Learning Strategist · Researcher &amp; Author</div>
+      <p class="tagline">Designing learner-centered curriculum and digital learning experiences that connect learning science, technology, assessment, accessibility, and real-world application.</p>
+      <div class="pill-row">
+        <span class="pill">Instructional Design</span>
+        <span class="pill">Curriculum Strategy</span>
+        <span class="pill">Digital Learning</span>
+        <span class="pill">Adult Learning</span>
+        <span class="pill">Assessment &amp; Evaluation</span>
+        <span class="pill">Learning Leadership</span>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><div class="num">10+</div><div class="lbl">Years of Learning &amp; Curriculum Experience</div></div>
+        <div class="stat"><div class="num">5–10</div><div class="lbl">Designers Led / Mentored</div></div>
+        <div class="stat"><div class="num">35%</div><div class="lbl">Curriculum Alignment Improvement</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">Books Authored</div></div>
+        <div class="stat"><div class="num">20+</div><div class="lbl">Publications &amp; Contributions</div></div>
+      </div>
+    </div>
+    <div class="portrait-frame">
+      <div class="portrait-inner">
+        <!-- Replace this block with <img src="your-photo.jpg" alt="Kamaljit Kaur"> for a real portrait -->
+        <span class="monogram">KK</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <!-- ============ 01 ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="eyebrow">Module 01 — About</div>
+      <h2 class="module-heading">About Me</h2>
+      <div class="two-col">
+        <div>
+          <h3 style="font-size:17px;color:var(--teal);margin-bottom:16px;">My Professional Journey</h3>
+          <div class="vtimeline reveal">
+            <div class="vitem"><h4>Industrial Psychology &amp; Organizational Behaviour</h4></div>
+            <div class="vitem"><h4>Academic Research</h4></div>
+            <div class="vitem"><h4>Professor &amp; Curriculum Specialist</h4></div>
+            <div class="vitem"><h4>Educational Developer</h4></div>
+            <div class="vitem"><h4>Instructional Design Leadership</h4></div>
+            <div class="vitem"><h4>Learning Strategy &amp; Digital Learning</h4></div>
+          </div>
+        </div>
+        <div>
+          <p>My PhD in Industrial Psychology and Organizational Behaviour connects a research-grounded understanding of people and organizations with practical, hands-on experience designing learning. That combination shapes how I approach every curriculum and course I build.</p>
+          <h3 style="font-size:17px;color:var(--teal);margin:26px 0 12px;">My Approach</h3>
+          <p>My work sits at the intersection of instructional design, curriculum development, organizational psychology, and learning strategy. I combine evidence-informed learning principles with practical instructional design to create learning experiences that help learners move from knowledge acquisition to meaningful application and performance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 EXPERTISE ============ -->
+  <section class="section alt" id="expertise">
+    <div class="wrap">
+      <div class="eyebrow">Module 02 — Expertise</div>
+      <h2 class="module-heading">Areas of Expertise</h2>
+      <div class="grid-3 reveal">
+        <div class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5c3-2 6-2 8 0v14c-2-2-5-2-8 0V5Z"/><path d="M20 5c-3-2-6-2-8 0v14c2-2 5-2 8 0V5Z"/></svg>
+          <h3>Learning Design</h3>
+          <div class="tags">ADDIE · Adult Learning · Scenario-Based Learning · Experiential Learning · Microlearning · VILT</div>
+        </div>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+          <h3>Curriculum</h3>
+          <div class="tags">Curriculum Architecture · Curriculum Mapping · Course Development · Course Redesign · Learning Outcomes</div>
+        </div>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5M9 19v-7M14 19V9M19 19V4"/></svg>
+          <h3>Assessment</h3>
+          <div class="tags">Authentic Assessment · Case Studies · Projects · Simulations · Rubrics · Formative &amp; Summative Assessment</div>
+        </div>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg>
+          <h3>Digital Learning</h3>
+          <div class="tags">Articulate Storyline · Articulate Rise · Captivate · Camtasia · SCORM · LMS</div>
+        </div>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><circle cx="18" cy="8" r="2.4"/><path d="M16.5 14.6c2.7.4 4.5 2.2 4.5 5.4"/></svg>
+          <h3>Leadership</h3>
+          <div class="tags">ID Team Leadership · Mentoring · Capacity Planning · Quality Standards · Governance</div>
+        </div>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <h3>Accessibility</h3>
+          <div class="tags">WCAG · AODA · Inclusive Learning · Accessibility Review · Content Audits</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 FEATURED WORK ============ -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="eyebrow">Module 03 — Featured Work</div>
+      <h2 class="module-heading">Featured Work</h2>
+      <p class="section-lede">Six representative projects spanning curriculum architecture, applied and experiential learning, design thinking, ID governance, and independent digital-learning development.</p>
+      <div class="work-grid reveal">
+        <div class="work-card flagship">
+          <div class="work-num">01 — Flagship Case Study</div>
+          <h3>Global Business Management Degree Program</h3>
+          <div class="work-tags">Curriculum Architecture · Program Development · Applied Learning</div>
+          <div class="flow">
+            <span class="flow-step">Foundation</span><span class="flow-arrow">→</span>
+            <span class="flow-step">Application</span><span class="flow-arrow">→</span>
+            <span class="flow-step">Strategy</span><span class="flow-arrow">→</span>
+            <span class="flow-step">Innovation</span><span class="flow-arrow">→</span>
+            <span class="flow-step">Simulation</span><span class="flow-arrow">→</span>
+            <span class="flow-step">Capstone</span>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-num">02</div>
+          <h3>Import/Export Applied Project</h3>
+          <div class="work-tags">Project-Based Learning · Authentic Assessment</div>
+          <div class="flow">
+            <span class="flow-step">Business Idea</span><span class="flow-arrow">→</span>
+            <span class="flow-step">Market</span><span class="flow-arrow">→</span>
+            <span class="flow-step">Feasibility</span><span class="flow-arrow">→</span>
+            <span class="flow-step">Budget</span><span class="flow-arrow">→</span>
+            <span class="flow-step">Marketing</span><span class="flow-arrow">→</span>
+            <span class="flow-step">Business Plan</span>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-num">03</div>
+          <h3>Business Management Simulation</h3>
+          <div class="work-tags">Experiential Learning · Scenario-Based Learning</div>
+          <div class="flow">
+            <span class="flow-step">Scenario</span><span class="flow-arrow">→</span>
+            <span class="flow-step">Decision</span><span class="flow-arrow">→</span>
+            <span class="flow-step">Outcome</span><span class="flow-arrow">→</span>
+            <span class="flow-step">Reflection</span><span class="flow-arrow">→</span>
+            <span class="flow-step">Improved Decision</span>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-num">04</div>
+          <h3>Design Thinking &amp; Innovation</h3>
+          <div class="work-tags">Problem-Based Learning · Innovation</div>
+          <p class="desc">Guides learners from problem identification through to business concept development, applying design-thinking methods to real organizational challenges.</p>
+        </div>
+
+        <div class="work-card">
+          <div class="work-num">05</div>
+          <h3>Instructional Design Leadership &amp; Governance</h3>
+          <div class="work-tags">Team Leadership · Quality · Scalable Learning Development</div>
+          <ul>
+            <li>Team leadership</li>
+            <li>Storyboard review</li>
+            <li>Quality assurance</li>
+            <li>Content governance</li>
+            <li>Accessibility</li>
+            <li>Version control &amp; capacity planning</li>
+          </ul>
+        </div>
+
+        <div class="work-card">
+          <div class="work-num">06</div>
+          <h3>Independent Digital Learning Demonstration</h3>
+          <div class="work-tags">Articulate Storyline/Rise · eLearning</div>
+          <p class="desc">An original, independently developed eLearning module built to demonstrate technical development skills using Articulate Storyline and Rise.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 CURRICULUM + ASSESSMENT ============ -->
+  <section class="section alt" id="curriculum">
+    <div class="wrap">
+      <div class="eyebrow">Module 04 — Curriculum &amp; Assessment</div>
+      <h2 class="module-heading">Curriculum Design</h2>
+      <h3 style="font-size:17px;color:var(--teal);margin-bottom:14px;">My Curriculum Framework</h3>
+      <div class="flow reveal">
+        <span class="flow-step">Program Outcomes</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Course Outcomes</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Learning Objectives</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Learning Activities</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Assessment</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Evaluation</span>
+      </div>
+      <p>This framework guided the design of the Global Business Management curriculum — my primary example of translating program-level outcomes into course design, learning activities, and evaluation cycles.</p>
+
+      <h2 class="module-heading" style="margin-top:56px;">Assessment &amp; Evaluation</h2>
+      <div class="callout">"Assessment should provide meaningful evidence that learners can apply what they have learned."</div>
+
+      <h3 style="font-size:17px;color:var(--teal);margin-bottom:14px;">Assessment Approach</h3>
+      <div class="flow">
+        <span class="flow-step">Quizzes</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Cases</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Assignments</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Discussions</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Simulations</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Projects</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Capstone</span>
+      </div>
+
+      <h3 style="font-size:17px;color:var(--teal);margin-bottom:14px;">Evaluation Approach</h3>
+      <div class="flow">
+        <span class="flow-step">Learner Feedback</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Performance Evidence</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Analysis</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Course Revision</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Improvement</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 ACCESSIBILITY ============ -->
+  <section class="section" id="accessibility">
+    <div class="wrap">
+      <div class="eyebrow">Module 05 — Accessibility &amp; Quality</div>
+      <h2 class="module-heading">Accessible by Design</h2>
+      <div class="tagcloud reveal">
+        <span class="tag">WCAG</span><span class="tag">AODA</span><span class="tag">Inclusive Pedagogy</span><span class="tag">Quality Assurance</span>
+      </div>
+      <p style="max-width:70ch;">I have independently developed an Accessibility &amp; Quality Checklist that reflects enterprise-level standards for digital learning development, covering accessibility review, content governance, and quality assurance practices.</p>
+    </div>
+  </section>
+
+  <!-- ============ 06 RESEARCH ============ -->
+  <section class="section alt" id="research">
+    <div class="wrap">
+      <div class="eyebrow">Module 06 — Research &amp; Publications</div>
+      <h2 class="module-heading">Research, Publications &amp; Thought Leadership</h2>
+
+      <h3 style="font-size:17px;color:var(--teal);margin-bottom:14px;">Research Interests</h3>
+      <div class="tagcloud">
+        <span class="tag">Organizational Behaviour</span>
+        <span class="tag">Industrial Psychology</span>
+        <span class="tag">Human Resource Management</span>
+        <span class="tag">Leadership &amp; Emotional Intelligence</span>
+        <span class="tag">Employee Motivation</span>
+        <span class="tag">Work Stress &amp; Work-Life Balance</span>
+        <span class="tag">Knowledge Management</span>
+        <span class="tag">Global Business &amp; Competitiveness</span>
+        <span class="tag">Technology &amp; Business</span>
+        <span class="tag">Sustainability</span>
+        <span class="tag">Business Communication</span>
+        <span class="tag">Innovation &amp; Organizational Change</span>
+      </div>
+
+      <h3 style="font-size:17px;color:var(--teal);margin:38px 0 6px;">Selected Research</h3>
+      <p class="section-lede" style="margin-bottom:8px;">A selection from a broader publication record, prioritized for relevance to instructional design, curriculum, and learning strategy.</p>
+
+      <div class="research-list">
+        <div class="research-item"><span class="rnum">01</span><h4>Canada and the Circular Economy: Business Transformation and Sustainable Innovation</h4><div class="meta">2025 · Conference Proceedings</div><p>Reflects continued research activity connecting sustainability and business transformation to organizational learning.</p></div>
+        <div class="research-item"><span class="rnum">02</span><h4>Work Stress and Work-Life Balance: Role of Motivation</h4><div class="meta">2017 · Conference Proceedings</div><p>Relevant to organizational psychology, employee wellbeing, motivation, and workplace learning.</p></div>
+        <div class="research-item"><span class="rnum">03</span><h4>The Past &amp; Future of Knowledge Management: Do Organizations Really Benefit?</h4><div class="meta">2017 · Journal of Management &amp; Insight</div><p>Connects directly to organizational learning and knowledge management practice.</p></div>
+        <div class="research-item"><span class="rnum">04</span><h4>Leadership &amp; Emotional Intelligence: A Relationship Story</h4><div class="meta">2015 · Conference Proceedings</div><p>Underpins a Leadership &amp; Emotional Intelligence course, linking research directly to curriculum design.</p></div>
+        <div class="research-item"><span class="rnum">05</span><h4>A Case Study of Change Management</h4><div class="meta">2004 · Apeejay Business Review</div><p>Reflects a long-standing interest in organizational change.</p></div>
+        <div class="research-item"><span class="rnum">06</span><h4>Managerial Effectiveness: A Study of Communication Styles, Role Efficacy and Needs</h4><div class="meta">2004 · Apeejay Business Review</div><p>Connects to business communication and organizational behaviour expertise.</p></div>
+        <div class="research-item"><span class="rnum">07</span><h4>Determinants of Managerial Motivation in a Public Sector Manufacturing Organisation</h4><div class="meta">2000 · Indian Journal of Industrial Relations</div><p>Establishes a long-term research foundation in industrial psychology and motivation.</p></div>
+        <div class="research-item"><span class="rnum">08</span><h4>Competitive Survival Ability: A Study of Impact of Global Crisis on Indonesia and India</h4><div class="meta">2016 · Advances in Global Business Research</div><p>Demonstrates global business expertise.</p></div>
+        <div class="research-item"><span class="rnum">09</span><h4>Global Competitiveness and Its Impact on Smart Cities and ICT</h4><div class="meta">2016 · Advances in Global Business Research</div><p>Connects global business, technology, and sustainable development.</p></div>
+        <div class="research-item"><span class="rnum">10</span><h4>Emerging Trends in Cloud Computing</h4><div class="meta">2019 · International Journal of Computer Trends and Technology</div><p>Demonstrates engagement with technology and emerging business trends.</p></div>
+      </div>
+      <p style="margin-top:18px;font-style:italic;color:var(--muted);font-size:14.5px;">A complete, chronologically ordered publication list is available on request.</p>
+
+      <h3 style="font-size:17px;color:var(--teal);margin:46px 0 16px;">Books Authored</h3>
+      <div class="books-grid">
+        <div class="book-card">
+          <div class="book-cover"><span>D</span></div>
+          <div>
+            <h4>Dictionary of Terms in International Business</h4>
+            <div class="byline">2016 · Kamaljit Kaur</div>
+            <p>International business terminology, concepts, and global business knowledge.</p>
+          </div>
+        </div>
+        <div class="book-card">
+          <div class="book-cover"><span>B</span></div>
+          <div>
+            <h4>Business Communication</h4>
+            <div class="byline">2017 · Kamaljit Kaur</div>
+            <p>Professional and business communication concepts and practices.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size:17px;color:var(--teal);margin:46px 0 12px;">Funded Research</h3>
+      <div class="research-item"><h4>Managerial Motivation: A Study in LG Electronics and MMTC</h4><div class="meta">2000 · Funded by FORE School of Management, Delhi</div></div>
+      <div class="research-item" style="border-bottom:none;"><h4>Girl Child Labour: A Study of Slums in Delhi</h4><div class="meta">2004–2005 · Funded by Indian Council of Social Science Research (ICSSR), Delhi</div></div>
+
+      <h3 style="font-size:17px;color:var(--teal);margin:38px 0 14px;">Conference Presentations &amp; Professional Engagement</h3>
+      <div class="tagcloud">
+        <span class="tag">Foreign Direct Investment</span>
+        <span class="tag">Operations Management &amp; Sustainability</span>
+        <span class="tag">Using Movies to Improve Learning</span>
+        <span class="tag">Work Stress &amp; Work-Life Balance</span>
+        <span class="tag">Knowledge Management</span>
+        <span class="tag">Global Competitiveness</span>
+        <span class="tag">Skill India</span>
+        <span class="tag">Smart Cities &amp; ICT</span>
+        <span class="tag">Leadership &amp; Emotional Intelligence</span>
+        <span class="tag">Organizational Health</span>
+        <span class="tag">Managerial Effectiveness</span>
+      </div>
+
+      <div class="recognition">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="5.5"/><path d="M8.3 12.8 6.5 21l5.5-3 5.5 3-1.8-8.2"/></svg>
+        <div>
+          <div class="label">RECOGNITION</div>
+          <h4>Best Paper Award</h4>
+          <p>Competitiveness and Entrepreneurship: An Analysis of Global Economy with Special Reference to India and Malaysia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 BRIDGE ============ -->
+  <section class="bridge blueprint" id="bridge">
+    <div class="wrap">
+      <div class="eyebrow on-dark" style="justify-content:center;">Module 07 — Synthesis</div>
+      <h2 class="module-heading on-dark">From Research to Learning Design</h2>
+      <div class="flow reveal">
+        <span class="flow-step dark">Research</span><span class="flow-arrow">→</span>
+        <span class="flow-step dark">Industrial Psychology &amp; OB</span><span class="flow-arrow">→</span>
+        <span class="flow-step dark">Understanding Learners</span><span class="flow-arrow">→</span>
+        <span class="flow-step dark">Curriculum Design</span><span class="flow-arrow">→</span>
+        <span class="flow-step dark">Instructional Strategy</span><span class="flow-arrow">→</span>
+        <span class="flow-step dark">Applied Learning</span><span class="flow-arrow">→</span>
+        <span class="flow-step dark">Assessment &amp; Evaluation</span>
+      </div>
+      <p class="close">This is not just about building courses. It reflects an understanding of <strong>why people learn, how people behave</strong>, and how learning can be translated into workplace and academic performance — a senior-level, research-informed approach to instructional design.</p>
+    </div>
+  </section>
+
+  <!-- ============ 08 EXPERIENCE ============ -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="eyebrow">Module 08 — Professional Experience</div>
+      <h2 class="module-heading">Professional Experience</h2>
+      <div class="vtimeline reveal">
+        <div class="vitem"><div class="when">2025 – Present</div><h4>Professor / Curriculum Specialist</h4><div class="org">A1 Global College</div></div>
+        <div class="vitem"><div class="when">2021 – 2025</div><h4>Program Coordinator / Educational Developer / Professor</h4><div class="org">triOS College</div></div>
+        <div class="vitem"><div class="when">2024 – 2025</div><h4>Part-Time Instructor</h4><div class="org">Conestoga College</div></div>
+        <div class="vitem"><div class="when">2021</div><h4>Subject Matter Expert</h4><div class="org">Ontario COVID Vaccination Campaign</div></div>
+        <div class="vitem"><div class="when">2013 – 2020</div><h4>Senior Administrator / Associate Professor / Curriculum Specialist</h4><div class="org">Institute of Information Technology &amp; Management</div></div>
+      </div>
+      <p style="margin-top:28px;font-style:italic;color:var(--muted);font-size:14.5px;">A complete work history is available in my full résumé, provided on request.</p>
+    </div>
+  </section>
+
+  <!-- ============ 09 EDUCATION ============ -->
+  <section class="section alt" id="education">
+    <div class="wrap">
+      <div class="eyebrow">Module 09 — Education &amp; Credentials</div>
+      <h2 class="module-heading">Education &amp; Credentials</h2>
+      <div class="grid-3 reveal">
+        <div class="edu-card"><div class="deg">PhD</div><div class="field">Industrial Psychology &amp; Organizational Behaviour<br>University of Delhi</div></div>
+        <div class="edu-card"><div class="deg">Master's</div><div class="field">Psychology<br>University of Delhi</div></div>
+        <div class="edu-card"><div class="deg">Post-Graduate Diploma</div><div class="field">Human Resource Management<br>IGNOU</div></div>
+      </div>
+      <h3 style="font-size:17px;color:var(--teal);margin:38px 0 6px;">Certifications</h3>
+      <ul class="cert-list">
+        <li>LinkedIn Learning — Becoming an Instructional Designer</li>
+        <li>Google — Project Management</li>
+        <li>PMP — In Progress</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 10 CONTACT ============ -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="eyebrow">Module 10 — Contact</div>
+      <h2 class="module-heading">Let's Connect</h2>
+      <p style="max-width:60ch;font-size:16px;">I am interested in opportunities involving instructional design leadership, curriculum development, digital learning, learning strategy, curriculum innovation, and learning &amp; development.</p>
+      <div class="contact-row">
+        <a class="contact-btn" href="mailto:kamaljitkaursahdev@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          kamaljitkaursahdev@gmail.com
+        </a>
+        <a class="contact-btn ghost" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M12 17v-4.5a2 2 0 0 1 4 0V17M12 17v-7"/></svg>
+          https://www.linkedin.com/in/kamaljitkaursahdev/
+        </a>
+        <span class="contact-btn ghost" style="cursor:default;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/></svg>
+          Ontario, Canada
+        </span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer blueprint">
+  <p>© 2026 Kamaljit Kaur, PhD — Instructional Design Portfolio</p>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Rail click-to-scroll
+  document.querySelectorAll('.rail-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const el = document.getElementById(item.dataset.target);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Scrollspy for header nav + rail
+  const sections = document.querySelectorAll('main section, .hero, .bridge');
+  const navAnchors = document.querySelectorAll('.nav-links a');
+  const railItems = document.querySelectorAll('.rail-item');
+
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+        railItems.forEach(r => r.classList.toggle('active', r.dataset.target === id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+  sections.forEach(s => spy.observe(s));
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const reveal = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('in'); reveal.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => reveal.observe(el));
+</script>
+
+</body>
+</html>
